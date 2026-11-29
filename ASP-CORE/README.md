@@ -91,11 +91,11 @@ Checkout saves an order even when SMTP is not configured. To enable email, store
     dotnet user-secrets set "Email:From" "your-account@example.com"
     dotnet user-secrets set "Email:EnableSsl" "true"
 
-No SMTP credentials are included. Email delivery must be configured and verified separately. Hosting is optional; the default setup and instructions target local execution.
+No SMTP credentials are included. The live Somee site uses private SMTP settings. On 29 November 2026, Gmail received the confirmation for order MD261129-0A9A066ACE (89,000 VND). Hosting is optional; the default setup and instructions target local execution.
 
 ## Report
 
-The report and screenshots belong in Report/. Screenshots in `Report/images/` show the local application, the Somee control panel, and the live deployment and were captured with browser automation during an AI-assisted validation session; they are not screenshots from the assignment PDF and do not claim that the student personally operated the browser. The new checkout flow saved order `MD261129-F3079904A6`; the cart displayed Bến Mưa Cuối Phố (2 × 89,000 VND) and Hải Đăng Trôi Giữa Sao (1 × 129,000 VND), totaling 307,000 VND. SMTP is not configured, so no confirmation email was sent. Temporary QA records remain separate from the five-item fictional collection.
+The report and screenshots belong in Report/. Screenshots in `Report/images/` show the local application, the Somee control panel, and the live deployment and were captured with browser automation during an AI-assisted validation session; they are not screenshots from the assignment PDF and do not claim that the student personally operated the browser. The new checkout flow saved order `MD261129-F3079904A6`; the cart displayed Bến Mưa Cuối Phố (2 × 89,000 VND) and Hải Đăng Trôi Giữa Sao (1 × 129,000 VND), totaling 307,000 VND. That local test ran without SMTP. The hosted email test is documented in section 9 of the report. Temporary QA records remain separate from the five-item fictional collection.
 
 ## Repository
 
