@@ -1,6 +1,6 @@
 # MovieStore
 
-MovieStore is an ASP.NET Core MVC project for a small online movie store. It demonstrates a movie catalog, category management, image upload, a session-based shopping cart, and order checkout.
+MovieStore is an ASP.NET Core MVC project for a small online movie store. It demonstrates a movie catalog, category management, image upload, an ASP.NET Core Session-backed shopping cart, and order checkout.
 
 ## Technology
 
@@ -19,7 +19,15 @@ MovieStore is an ASP.NET Core MVC project for a small online movie store. It dem
 - Validate shipping information, create an order with its line items and shipping details, then clear the cart.
 - Send an order confirmation email when valid SMTP settings are configured.
 
-The application was built with 0 warnings and 0 errors, its initial EF Core migration was applied to SQL Server Express, and HTTP smoke checks passed for Identity registration/sign-in, movie and genre CRUD, poster upload/default handling, cart quantity/total, and checkout/order persistence. The checked database began with six seeded movies and three seeded genres. Smoke tests also created temporary QA records; these are test data and do not satisfy the assignment's requirement for student-entered catalog items. Add at least five original movies and three original genres and capture their saved database/catalog results before submission.
+The application built with 0 warnings and 0 errors; its initial EF Core migration was applied to SQL Server Express, and HTTP smoke checks passed for Identity registration/sign-in, movie and genre CRUD, poster upload/default handling, cart quantity/total, and checkout/order persistence. The checked database also includes five original, fictional Vietnamese movie concepts in three new genres, entered through the application's management forms for the live demonstration. This is AI-assisted sample content and setup, not a claim that the student personally authored or typed every entry. The checked database retains the six starter movies and three starter genres as well as clearly labeled QA records; those are separate from the five-item collection.
+
+## Original Vietnamese collection
+
+The reproducible collection is described in `SourceCode/Data/catalog-bo-suu-tap.json`; its five original poster PNGs are in `SourceCode/wwwroot/images/bo-suu-tap/`. To add any missing collection rows to a migrated local database, run this idempotent script from the repository root (it inserts missing titles and categories only; it does not overwrite or delete rows):
+
+    sqlcmd -S .\SQLEXPRESS -E -C -d MovieStore31241026984 -i SourceCode\Data\BoSuuTap.sql
+
+The SQL script reports the matching collection counts at the end. Update the database name/connection target for a different local or remote SQL Server. The app must be migrated before importing the collection.
 
 ## Project layout
 
@@ -85,7 +93,7 @@ No SMTP credentials are included. Email delivery must be configured and verified
 
 ## Report
 
-The report and screenshots belong in Report/. Local UI screenshots were captured with Playwright during an AI-assisted validation session; they show this application and are not screenshots from the assignment PDF. They do not replace student-captured VS Code or SQL Server screenshots. The report records the tested order MD261129-BFC7B9BF5A (198,000 VND; one line item and one shipping row, totals matched) and calls out remaining evidence, student-entered data, and class details still to add.
+The report and screenshots belong in Report/. Screenshots in `Report/images/` show real pages from the running local application and were captured with browser automation during an AI-assisted validation session; they are not screenshots from the assignment PDF and do not claim that the student personally operated the browser. The new checkout flow saved order `MD261129-F3079904A6`; the cart displayed Bến Mưa Cuối Phố (2 × 89,000 VND) and Hải Đăng Trôi Giữa Sao (1 × 129,000 VND), totaling 307,000 VND. SMTP is not configured, so no confirmation email was sent; no remote hosting deployment was attempted. Temporary QA records remain separate from the five-item fictional collection.
 
 ## Repository
 

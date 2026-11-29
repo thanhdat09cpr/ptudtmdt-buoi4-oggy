@@ -1,0 +1,64 @@
+{
+  "collection": "Những miền tưởng tượng — tuyển tập phim hư cấu",
+  "genres": [
+    {
+      "name": "Chuyện kể đô thị",
+      "description": "Những ngã rẽ thân quen của thành phố mở ra các cuộc gặp gỡ và bí mật rất riêng."
+    },
+    {
+      "name": "Phiêu lưu huyền tưởng",
+      "description": "Các chuyến đi giàu trí tưởng tượng qua những vùng đất và chân trời chưa có trên bản đồ."
+    },
+    {
+      "name": "Tình cảm gia đình",
+      "description": "Những câu chuyện ấm áp về ký ức, tình thân và những điều nhỏ bé được gìn giữ."
+    }
+  ],
+  "movies": [
+    {
+      "title": "Bến Mưa Cuối Phố",
+      "summary": "Mỗi tối, người giữ ga cũ nhận một tấm bưu thiếp không đề tên. Khi cơn mưa đầu mùa xóa mất tuyến tàu cuối cùng, cô lần theo những lời nhắn để tìm người đã chờ mình suốt nhiều năm.",
+      "releaseDate": "2027-04-16",
+      "genre": "Chuyện kể đô thị",
+      "price": 89000,
+      "rated": 5,
+      "poster": "ben-mua-cuoi-pho.png"
+    },
+    {
+      "title": "Bản Đồ Gió Mùa",
+      "summary": "Một cô bé sửa diều cùng người ông chuyên vẽ bản đồ gió. Trên chuyến đi qua những miền biển đổi chiều, hai ông cháu học cách đọc các tín hiệu mà la bàn không thể chỉ ra.",
+      "releaseDate": "2027-06-11",
+      "genre": "Phiêu lưu huyền tưởng",
+      "price": 109000,
+      "rated": 4,
+      "poster": "ban-do-gio-mua.png"
+    },
+    {
+      "title": "Tiệm Ký Ức Mùa Thu",
+      "summary": "Trong con hẻm nhỏ có một tiệm sửa đồ cũ không nhận tiền, chỉ xin khách kể một kỷ niệm. Cô chủ tiệm bất ngờ tìm được câu chuyện của chính gia đình mình trong chiếc máy cassette hỏng.",
+      "releaseDate": "2027-08-20",
+      "genre": "Chuyện kể đô thị",
+      "price": 99000,
+      "rated": 5,
+      "poster": "tiem-ky-uc-mua-thu.png"
+    },
+    {
+      "title": "Hải Đăng Trôi Giữa Sao",
+      "summary": "Một người gác đèn thức tỉnh trên mỏm đá lơ lửng giữa bầu trời đêm. Để đưa con thuyền lạc hướng về nhà, anh phải lần theo chòm sao chỉ xuất hiện trong ký ức của mình.",
+      "releaseDate": "2027-10-08",
+      "genre": "Phiêu lưu huyền tưởng",
+      "price": 129000,
+      "rated": 5,
+      "poster": "hai-dang-troi-giua-sao.png"
+    },
+    {
+      "title": "Mùa Hè Trong Ngăn Kéo",
+      "summary": "Khi dọn căn nhà cũ của bà, hai chị em tìm thấy những lá thư được cất trong chiếc bàn gỗ. Mỗi lá thư đưa họ trở về một mùa hè đã qua và giúp họ hiểu vì sao căn nhà luôn sáng đèn.",
+      "releaseDate": "2028-01-14",
+      "genre": "Tình cảm gia đình",
+      "price": 95000,
+      "rated": 4,
+      "poster": "mua-he-trong-ngan-keo.png"
+    }
+  ]
+}
