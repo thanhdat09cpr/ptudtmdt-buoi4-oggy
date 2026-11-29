@@ -23,9 +23,9 @@ The application built with 0 warnings and 0 errors; its initial EF Core migratio
 
 ## Original Vietnamese collection
 
-The reproducible collection is described in `SourceCode/Data/catalog-bo-suu-tap.json`; its five original poster PNGs are in `SourceCode/wwwroot/images/bo-suu-tap/`. To add any missing collection rows to a migrated local database, run this idempotent script from the repository root (it inserts missing titles and categories only; it does not overwrite or delete rows):
+The reproducible collection is described in `SourceCode/Data/catalog-bo-suu-tap.json`; its five original poster PNGs are in `SourceCode/wwwroot/images/bo-suu-tap/`. To add any missing collection rows to a migrated local database, run this idempotent script from the ASP-CORE directory (it inserts missing titles and categories only; it does not overwrite or delete rows):
 
-    sqlcmd -S .\SQLEXPRESS -E -C -d MovieStore31241026984 -i SourceCode\Data\BoSuuTap.sql
+    sqlcmd -b -S .\SQLEXPRESS -E -C -f 65001 -d MovieStore31241026984 -i SourceCode\Data\BoSuuTap.sql
 
 The SQL script reports the matching collection counts at the end. Update the database name/connection target for a different local or remote SQL Server. The app must be migrated before importing the collection.
 
