@@ -2,6 +2,8 @@
 
 MovieStore is an ASP.NET Core MVC project for a small online movie store. It demonstrates a movie catalog, category management, image upload, an ASP.NET Core Session-backed shopping cart, and order checkout.
 
+Live demo on Somee: [Lumen Film Market](https://lumen31241026984.somee.com/). The hosted SQL Server 2022 Express catalog opened with 11 movies, including five original Vietnamese titles.
+
 ## Technology
 
 - .NET 10 and ASP.NET Core MVC
@@ -93,7 +95,7 @@ No SMTP credentials are included. Email delivery must be configured and verified
 
 ## Report
 
-The report and screenshots belong in Report/. Screenshots in `Report/images/` show real pages from the running local application and were captured with browser automation during an AI-assisted validation session; they are not screenshots from the assignment PDF and do not claim that the student personally operated the browser. The new checkout flow saved order `MD261129-F3079904A6`; the cart displayed Bến Mưa Cuối Phố (2 × 89,000 VND) and Hải Đăng Trôi Giữa Sao (1 × 129,000 VND), totaling 307,000 VND. SMTP is not configured, so no confirmation email was sent; no remote hosting deployment was attempted. Temporary QA records remain separate from the five-item fictional collection.
+The report and screenshots belong in Report/. Screenshots in `Report/images/` show the local application, the Somee control panel, and the live deployment and were captured with browser automation during an AI-assisted validation session; they are not screenshots from the assignment PDF and do not claim that the student personally operated the browser. The new checkout flow saved order `MD261129-F3079904A6`; the cart displayed Bến Mưa Cuối Phố (2 × 89,000 VND) and Hải Đăng Trôi Giữa Sao (1 × 129,000 VND), totaling 307,000 VND. SMTP is not configured, so no confirmation email was sent. Temporary QA records remain separate from the five-item fictional collection.
 
 ## Repository
 
