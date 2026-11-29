@@ -85,8 +85,10 @@ No SMTP credentials are included. Email delivery must be configured and verified
 
 ## Report
 
-The report and screenshots belong in Report/. The ten local UI screenshots were captured with Playwright during an AI-assisted validation session; they are genuine captures of this application, not screenshots from the assignment PDF. They do not replace student-captured VS Code, SQL Server, or repository screenshots. The report records the tested order MD261129-BFC7B9BF5A (198,000 VND; one line item and one shipping row, totals matched) and calls out remaining evidence, student-entered data, and class details still to add.
+The report and screenshots belong in Report/. Local UI screenshots were captured with Playwright during an AI-assisted validation session; they show this application and are not screenshots from the assignment PDF. They do not replace student-captured VS Code or SQL Server screenshots. The report records the tested order MD261129-BFC7B9BF5A (198,000 VND; one line item and one shipping row, totals matched) and calls out remaining evidence, student-entered data, and class details still to add.
 
 ## Repository
 
 https://github.com/thanhdat09cpr/ptudtmdt-buoi4-oggy
+
+Project folder: https://github.com/thanhdat09cpr/ptudtmdt-buoi4-oggy/tree/main/ASP-CORE
