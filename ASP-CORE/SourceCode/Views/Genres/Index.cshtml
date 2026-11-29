@@ -1,0 +1,28 @@
+@model IEnumerable<Genre>
+@{
+    ViewData["Title"] = "Thể loại phim";
+}
+<div class="page-heading-row">
+    <div><p class="eyebrow">KHÁM PHÁ THEO CẢM HỨNG</p><h1>Thể loại phim</h1><p class="page-intro">Mỗi thể loại mở ra một cách nhìn khác về thế giới.</p></div>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a class="button button-gold" asp-action="Create">Thêm thể loại <span aria-hidden="true">+</span></a>
+    }
+</div>
+<div class="genre-grid">
+    @foreach (var genre in Model)
+    {
+        <article class="genre-card">
+            <div class="genre-card-top"><span class="genre-icon" aria-hidden="true">✳</span><span class="genre-count">@genre.Movies.Count.ToString("00") PHIM</span></div>
+            <h2>@genre.Name</h2>
+            <p>@(string.IsNullOrWhiteSpace(genre.Description) ? "Bộ sưu tập được Lumen tuyển chọn." : genre.Description)</p>
+            <div class="genre-card-bottom">
+                <a class="text-link" asp-controller="Movies" asp-action="Index" asp-route-genreId="@genre.ID">Xem phim <span aria-hidden="true">↗</span></a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="card-manage-links"><a asp-action="Edit" asp-route-id="@genre.ID">Sửa</a><a asp-action="Delete" asp-route-id="@genre.ID">Xóa</a></div>
+                }
+            </div>
+        </article>
+    }
+</div>

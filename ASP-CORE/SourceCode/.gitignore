@@ -1,0 +1,6 @@
+bin/
+obj/
+publish/
+wwwroot/uploads/movies/*
+!wwwroot/uploads/movies/.gitkeep
+appsettings.*.local.json

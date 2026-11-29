@@ -1,0 +1,104 @@
+@model MovieCatalogViewModel
+@{
+    ViewData["Title"] = "Cửa hàng phim";
+}
+
+<section class="cinema-hero">
+    <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> BỘ SƯU TẬP ĐƯỢC TUYỂN CHỌN</p>
+        <h1>Mỗi bộ phim,<br /><em>một thế giới.</em></h1>
+        <p class="hero-description">Tìm lại những thước phim bạn yêu, hoặc khám phá câu chuyện tiếp theo sẽ ở lại trong trí nhớ.</p>
+        <a class="button button-gold" href="#catalog">Khám phá bộ sưu tập <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-caption"><span>CURATED<br />FOR YOU</span><b>01 / 05</b></div>
+    </div>
+    <div class="hero-index"><span>01</span><span class="index-rule"></span><span>05</span></div>
+</section>
+
+<section class="catalog-section" id="catalog">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">LƯU GIỮ NHỮNG CÂU CHUYỆN HAY</p>
+            <h2>Bộ sưu tập phim</h2>
+        </div>
+        <span class="muted-count">@Model.Movies.Count phim đang có</span>
+    </div>
+
+    <form asp-action="Index" method="get" class="catalog-filters">
+        <label class="search-box">
+            <span class="visually-hidden">Tìm tên phim</span>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input name="search" value="@Model.Search" placeholder="Tìm tên phim hoặc nội dung..." />
+        </label>
+        <label class="genre-filter">
+            <span class="visually-hidden">Lọc theo thể loại</span>
+            <select name="genreId">
+                <option value="">Tất cả thể loại</option>
+                @foreach (var genre in Model.Genres)
+                {
+                    <option value="@genre.ID" selected="@(Model.SelectedGenreId == genre.ID)">@genre.Name</option>
+                }
+            </select>
+        </label>
+        <button type="submit" class="button button-outline">Lọc phim</button>
+        @if (!string.IsNullOrWhiteSpace(Model.Search) || Model.SelectedGenreId is not null)
+        {
+            <a class="clear-filter" asp-action="Index">Xóa bộ lọc</a>
+        }
+    </form>
+
+    @if (Model.Movies.Count == 0)
+    {
+        <div class="empty-state">
+            <div class="empty-icon">◌</div>
+            <h3>Chưa tìm thấy phim phù hợp</h3>
+            <p>Thử một từ khóa khác hoặc xem toàn bộ bộ sưu tập.</p>
+            <a class="button button-outline" asp-action="Index">Xem tất cả phim</a>
+        </div>
+    }
+    else
+    {
+        <div class="movie-grid">
+            @foreach (var movie in Model.Movies)
+            {
+                <article class="movie-card">
+                    <a class="poster-frame" asp-action="Details" asp-route-id="@movie.ID" aria-label="Xem chi tiết @movie.Title">
+                        <img class="movie-poster" src="@movie.PicturePath" alt="Ảnh bìa phim @movie.Title" loading="lazy" />
+                        <span class="poster-shade"></span>
+                        <span class="poster-label">LUMEN PICKS <span>✦</span></span>
+                        <span class="poster-year">@movie.Year</span>
+                    </a>
+                    <div class="movie-card-content">
+                        <div class="movie-card-meta"><span>@movie.GenreName</span><span class="star-rating" aria-label="Xếp hạng @movie.Rated trên 5">★ @movie.Rated.0</span></div>
+                        <h3><a asp-action="Details" asp-route-id="@movie.ID">@movie.Title</a></h3>
+                        <p class="movie-summary">@movie.Summary</p>
+                        <div class="movie-card-bottom">
+                            <div class="movie-price">@movie.Price.ToString("N0") <small>VND</small></div>
+                            <form asp-controller="Cart" asp-action="Add" method="post">
+                                <input type="hidden" name="id" value="@movie.ID" />
+                                <button type="submit" class="add-to-cart" aria-label="Thêm @movie.Title vào giỏ hàng">Thêm <span aria-hidden="true">+</span></button>
+                            </form>
+                        </div>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <div class="card-manage-links">
+                                <a asp-action="Edit" asp-route-id="@movie.ID">Sửa thông tin</a>
+                                <a asp-action="Delete" asp-route-id="@movie.ID">Xóa</a>
+                            </div>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>
+
+<section class="editorial-strip">
+    <div class="editorial-symbol">✳</div>
+    <div><p class="eyebrow">GÓC NHÌN CỦA LUMEN</p><h2>Điều tuyệt vời nhất của điện ảnh là cảm giác muốn xem lại.</h2></div>
+    <a asp-controller="Genres" asp-action="Index" class="text-link">Dạo qua các thể loại <span aria-hidden="true">↗</span></a>
+</section>

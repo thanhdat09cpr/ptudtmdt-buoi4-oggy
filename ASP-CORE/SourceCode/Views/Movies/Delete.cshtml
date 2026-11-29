@@ -1,0 +1,14 @@
+@model Movie
+@{
+    ViewData["Title"] = "Xóa phim";
+}
+<div class="confirm-page">
+    <div class="confirm-icon">!</div>
+    <p class="eyebrow">XÁC NHẬN XÓA</p>
+    <h1>Xóa phim khỏi bộ sưu tập?</h1>
+    <p>Phim <strong>@Model.Title</strong> sẽ bị gỡ khỏi cửa hàng. Sản phẩm đã có trong đơn hàng không thể xóa.</p>
+    <div class="confirm-actions">
+        <form asp-action="Delete" method="post"><input type="hidden" asp-for="ID" /><button type="submit" class="button button-danger">Xóa phim</button></form>
+        <a asp-action="Index" class="button button-quiet">Quay lại</a>
+    </div>
+</div>

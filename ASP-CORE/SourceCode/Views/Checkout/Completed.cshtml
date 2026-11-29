@@ -1,0 +1,23 @@
+@model CheckoutCompletedViewModel
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+<section class="success-page">
+    <div class="success-symbol" aria-hidden="true">✓</div>
+    <p class="eyebrow">ĐƠN HÀNG ĐÃ ĐƯỢC GHI NHẬN</p>
+    <h1>Cảm ơn bạn<br /><em>đã chọn Lumen.</em></h1>
+    <p class="success-copy">Đơn hàng <strong>@Model.OrderNumber</strong> đã được lưu. Chúng tôi sẽ chuẩn bị những bộ phim bạn đã chọn.</p>
+    @if (Model.EmailSent)
+    {
+        <div class="email-status email-sent"><span aria-hidden="true">✓</span> Email xác nhận đã được gửi.</div>
+    }
+    else if (Model.EmailConfigured)
+    {
+        <div class="email-status"><span aria-hidden="true">i</span> Đơn hàng đã lưu; email xác nhận chưa gửi được.</div>
+    }
+    else
+    {
+        <div class="email-status"><span aria-hidden="true">i</span> Đơn hàng đã lưu; cửa hàng chưa cấu hình email SMTP.</div>
+    }
+    <a class="button button-gold" asp-controller="Movies" asp-action="Index">Trở về cửa hàng <span aria-hidden="true">↗</span></a>
+</section>

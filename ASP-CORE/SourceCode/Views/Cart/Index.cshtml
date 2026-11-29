@@ -1,0 +1,56 @@
+@model CartViewModel
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+<div class="page-heading-row cart-heading">
+    <div><p class="eyebrow">SẮP ĐẾN LÚC NHẤN PLAY</p><h1>Giỏ hàng của bạn</h1><p class="page-intro">@Model.ItemCount sản phẩm đang chờ bạn.</p></div>
+    <a class="back-link" asp-controller="Movies" asp-action="Index">← Tiếp tục khám phá</a>
+</div>
+
+@if (Model.Items.Count == 0)
+{
+    <div class="empty-state cart-empty">
+        <div class="empty-icon">◌</div><h3>Giỏ hàng đang trống</h3><p>Bộ sưu tập đang có những câu chuyện hay dành cho bạn.</p>
+        <a class="button button-gold" asp-controller="Movies" asp-action="Index">Khám phá phim</a>
+    </div>
+}
+else
+{
+    <div class="cart-layout">
+        <section class="cart-items" aria-label="Sản phẩm trong giỏ hàng">
+            @foreach (var item in Model.Items)
+            {
+                <article class="cart-line">
+                    <img src="@item.PicturePath" alt="Ảnh bìa @item.Title" class="cart-poster" />
+                    <div class="cart-line-info">
+                        <p class="eyebrow">LUMEN FILM MARKET</p>
+                        <h2><a asp-controller="Movies" asp-action="Details" asp-route-id="@item.MovieID">@item.Title</a></h2>
+                        <span class="cart-unit-price">@item.UnitPrice.ToString("N0") VND / sản phẩm</span>
+                    </div>
+                    <div class="cart-line-controls">
+                        <form asp-action="UpdateQuantity" method="post" class="quantity-form">
+                            <input type="hidden" name="id" value="@item.MovieID" />
+                            <label class="visually-hidden" for="qty-@item.MovieID">Số lượng @item.Title</label>
+                            <input id="qty-@item.MovieID" name="quantity" type="number" min="0" max="99" value="@item.Quantity" />
+                            <button type="submit" class="quantity-submit" aria-label="Cập nhật số lượng @item.Title">Cập nhật</button>
+                        </form>
+                        <div class="cart-line-total">@item.LineTotal.ToString("N0") <small>VND</small></div>
+                        <form asp-action="Remove" method="post">
+                            <input type="hidden" name="id" value="@item.MovieID" />
+                            <button type="submit" class="remove-link">Xóa sản phẩm</button>
+                        </form>
+                    </div>
+                </article>
+            }
+        </section>
+        <aside class="order-summary">
+            <p class="eyebrow">TÓM TẮT ĐƠN HÀNG</p>
+            <h2>Tổng cộng</h2>
+            <div class="summary-row"><span>Số lượng</span><span>@Model.ItemCount sản phẩm</span></div>
+            <div class="summary-row"><span>Phí giao hàng</span><span>Miễn phí</span></div>
+            <div class="summary-total"><span>Tổng thanh toán</span><strong>@Model.Total.ToString("N0") <small>VND</small></strong></div>
+            <a asp-controller="Checkout" asp-action="Index" class="button button-gold button-full">Tiến hành thanh toán <span aria-hidden="true">↗</span></a>
+            <p class="secure-note">Thông tin giao hàng sẽ được xác nhận ở bước tiếp theo.</p>
+        </aside>
+    </div>
+}

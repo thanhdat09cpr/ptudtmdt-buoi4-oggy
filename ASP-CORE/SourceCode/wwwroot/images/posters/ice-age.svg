@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Ice Age: Boiling Point illustration</title><desc id="desc">Original glacier and volcanic light artwork for the sample listing.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b2442"/><stop offset=".56" stop-color="#247a9a"/><stop offset="1" stop-color="#f97841"/></linearGradient><linearGradient id="ice" x2=".8" y2="1"><stop stop-color="#d8fcff"/><stop offset="1" stop-color="#4fa7c2"/></linearGradient></defs>
+  <path fill="url(#sky)" d="M0 0h600v900H0z"/><circle cx="410" cy="370" r="130" fill="#ffb35f" opacity=".82"/><path d="m0 610 145-280 101 220 120-290 234 376v264H0Z" fill="#1b536f"/><path d="m55 600 90-270 76 165 35-11 10 173H0Zm272-20 39-320 121 247 58-19 71 137v275H226Z" fill="url(#ice)"/><path d="M0 720c110-45 187-29 282 2s206 41 318-20v198H0Z" fill="#071b2e" opacity=".85"/>
+  <text x="42" y="110" fill="#e7faff" font-family="Arial,sans-serif" font-size="22" letter-spacing="6">LUMEN PREVIEW</text><text x="42" y="752" fill="#fff6e7" font-family="Arial,sans-serif" font-size="56" font-weight="700">ICE AGE</text><text x="46" y="800" fill="#fff6e7" font-family="Arial,sans-serif" font-size="24" letter-spacing="5">BOILING POINT</text>
+</svg>

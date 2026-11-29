@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Gatto illustration</title><desc id="desc">Original Venice-inspired moonlit canal artwork for the sample listing.</desc>
+  <defs><linearGradient id="night" x2="0" y2="1"><stop stop-color="#172543"/><stop offset=".6" stop-color="#49687a"/><stop offset="1" stop-color="#dfa56a"/></linearGradient></defs>
+  <path fill="url(#night)" d="M0 0h600v900H0z"/><circle cx="445" cy="185" r="86" fill="#f6d7a1" opacity=".92"/><path d="M0 410 122 298l98 114 76-88 99 87 111-132 94 95v238H0Z" fill="#29384b"/><path d="M0 500h600v400H0Z" fill="#162e42"/><path d="M227 495c48 130 36 254 0 405h174c-38-153-50-274-1-405Z" fill="#65a3a5" opacity=".62"/><path d="m82 510 89-98 89 98M428 510l84-94 88 94" fill="#d48d62"/><path d="M269 566q31-62 62 0l-10 56 33 42-41-16-30 20 8-48Z" fill="#101926"/><path d="m268 567-16-34 34 16m45 19 17-33-35 15" fill="#101926"/>
+  <text x="38" y="104" fill="#fff0d5" font-family="Georgia,serif" font-size="26" letter-spacing="8">A VENETIAN TALE</text><text x="40" y="748" fill="#fff2da" font-family="Georgia,serif" font-size="92" font-weight="700">GATTO</text><text x="44" y="798" fill="#e7c491" font-family="Arial,sans-serif" font-size="19" letter-spacing="5">A STORY OF SECOND CHANCES</text>
+</svg>

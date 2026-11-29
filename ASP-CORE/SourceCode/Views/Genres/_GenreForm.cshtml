@@ -1,0 +1,22 @@
+@model Genre
+<form asp-action="@(ViewData["FormAction"]?.ToString())" method="post" class="editor-form genre-form">
+    @if (Model.ID > 0)
+    {
+        <input type="hidden" asp-for="ID" />
+    }
+    <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+    <div class="field-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" placeholder="Ví dụ: Khoa học viễn tưởng" />
+        <span asp-validation-for="Name" class="field-error"></span>
+    </div>
+    <div class="field-group">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" rows="4" class="form-control" placeholder="Mô tả ngắn về thể loại..."></textarea>
+        <span asp-validation-for="Description" class="field-error"></span>
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="button button-gold">@ViewData["SubmitLabel"]</button>
+        <a asp-action="Index" class="button button-quiet">Hủy</a>
+    </div>
+</form>

@@ -1,0 +1,11 @@
+@model Genre
+@{
+    ViewData["Title"] = "Chỉnh sửa thể loại";
+    ViewData["FormAction"] = "Edit";
+    ViewData["SubmitLabel"] = "Lưu thay đổi";
+}
+<div class="form-page">
+    <div class="form-page-heading"><p class="eyebrow">QUẢN LÝ DANH MỤC</p><h1>Chỉnh sửa thể loại</h1><p>Cập nhật thông tin của <strong>@Model.Name</strong>.</p></div>
+    <partial name="_GenreForm" model="Model" view-data="ViewData" />
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

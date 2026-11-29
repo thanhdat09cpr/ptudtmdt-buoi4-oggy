@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Poster placeholder</title><desc id="desc">Abstract gold cinema frame used when a movie image is unavailable.</desc>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10141c"/><stop offset="1" stop-color="#293342"/></linearGradient><radialGradient id="glow"><stop stop-color="#f3c777" stop-opacity=".8"/><stop offset="1" stop-color="#f3c777" stop-opacity="0"/></radialGradient></defs>
+  <path fill="url(#bg)" d="M0 0h600v900H0z"/><circle cx="310" cy="390" r="280" fill="url(#glow)" opacity=".45"/><path d="M92 678 300 285l208 393H92Z" fill="none" stroke="#dfba79" stroke-width="3" opacity=".8"/><path d="M140 680h320M185 729h230" stroke="#f5ead5" stroke-opacity=".5"/>
+  <text x="300" y="790" text-anchor="middle" fill="#f7f2e9" font-family="Arial,sans-serif" font-size="25" letter-spacing="7">LUMEN FILM</text>
+</svg>

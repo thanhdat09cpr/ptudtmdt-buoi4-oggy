@@ -1,0 +1,22 @@
+@model Genre
+@{
+    ViewData["Title"] = "Xóa thể loại";
+}
+<div class="confirm-page">
+    <div class="confirm-icon">!</div>
+    <p class="eyebrow">XÁC NHẬN XÓA</p>
+    <h1>Xóa thể loại này?</h1>
+    @if (Model.Movies.Count > 0)
+    {
+        <p><strong>@Model.Name</strong> đang có @Model.Movies.Count phim. Hãy chuyển hoặc xóa các phim này trước.</p>
+        <a asp-action="Index" class="button button-quiet">Quay lại danh sách</a>
+    }
+    else
+    {
+        <p>Thể loại <strong>@Model.Name</strong> sẽ bị xóa khỏi cửa hàng.</p>
+        <div class="confirm-actions">
+            <form asp-action="Delete" method="post"><input type="hidden" asp-for="ID" /><button type="submit" class="button button-danger">Xóa thể loại</button></form>
+            <a asp-action="Index" class="button button-quiet">Quay lại</a>
+        </div>
+    }
+</div>

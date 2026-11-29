@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Lumen Film Market</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MovieStore.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark store-nav">
+            <div class="container">
+                <a class="navbar-brand brand-lockup" asp-controller="Movies" asp-action="Index" aria-label="Lumen Film Market, trang chủ">
+                    <span class="brand-mark">L</span><span>LUMEN <small>FILM MARKET</small></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-navigation" aria-controls="main-navigation"
+                        aria-expanded="false" aria-label="Mở menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div id="main-navigation" class="navbar-collapse collapse">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Movies" asp-action="Index">Khám phá phim</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Genres" asp-action="Index">Thể loại</a></li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Movies" asp-action="Create">Thêm phim</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Genres" asp-action="Create">Thêm thể loại</a></li>
+                        }
+                    </ul>
+                    <div class="nav-actions">
+                        <a class="cart-link" asp-controller="Cart" asp-action="Index">
+                            <span class="cart-icon" aria-hidden="true">◌</span> Giỏ hàng
+                            <span class="cart-count">@Context.Session.GetCart().Sum(item => item.Quantity)</span>
+                        </a>
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main role="main">
+        <div class="container page-feedback">
+            @if (TempData["FlashMessage"] is string message)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="status">
+                    @message<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] is string errorMessage)
+            {
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    @errorMessage<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+                </div>
+            }
+        </div>
+        <div class="container page-content">
+            @RenderBody()
+        </div>
+    </main>
+    <footer class="store-footer">
+        <div class="container">
+            <div class="footer-brand"><span class="brand-mark">L</span> Lumen Film Market</div>
+            <p>Góc sưu tầm dành cho những câu chuyện ở lại sau khung hình.</p>
+            <div class="footer-meta">
+                <span>&copy; @DateTime.Now.Year — MSSV 31241026984 — Nguyễn Thành Đạt</span>
+                <span>ASP.NET Core MVC · .NET 10 · SQL Server</span>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

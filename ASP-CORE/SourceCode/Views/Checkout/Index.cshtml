@@ -1,0 +1,40 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Thanh toán";
+    var cart = ViewData["Cart"] as CartViewModel ?? new CartViewModel();
+}
+<div class="checkout-heading">
+    <p class="eyebrow">HOÀN TẤT ĐƠN HÀNG</p>
+    <h1>Gửi câu chuyện<br /><em>đến tận nhà.</em></h1>
+    <p>Nhập thông tin nhận hàng để chúng tôi chuẩn bị bộ sưu tập của bạn.</p>
+</div>
+<div class="checkout-layout">
+    <form asp-action="Index" method="post" class="editor-form checkout-form">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+        <div class="checkout-step"><span>01</span><div><h2>Thông tin người nhận</h2><p>Những thông tin này chỉ dùng để giao đơn hàng.</p></div></div>
+        <div class="field-group"><label asp-for="Name"></label><input asp-for="Name" class="form-control" autocomplete="name" placeholder="Tên người nhận" /><span asp-validation-for="Name" class="field-error"></span></div>
+        <div class="form-grid two-columns">
+            <div class="field-group"><label asp-for="Email"></label><input asp-for="Email" class="form-control" autocomplete="email" placeholder="you@example.com" /><span asp-validation-for="Email" class="field-error"></span></div>
+            <div class="field-group"><label asp-for="Mobile"></label><input asp-for="Mobile" class="form-control" autocomplete="tel" placeholder="09xx xxx xxx" /><span asp-validation-for="Mobile" class="field-error"></span></div>
+        </div>
+        <div class="field-group"><label asp-for="Address"></label><input asp-for="Address" class="form-control" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành" /><span asp-validation-for="Address" class="field-error"></span></div>
+        <div class="field-group"><label asp-for="Note"></label><textarea asp-for="Note" class="form-control" rows="3" placeholder="Ghi chú thêm cho đơn hàng (không bắt buộc)"></textarea><span asp-validation-for="Note" class="field-error"></span></div>
+        <button class="button button-gold button-full checkout-submit" type="submit">Xác nhận đặt hàng <span aria-hidden="true">↗</span></button>
+        <p class="secure-note">Đơn hàng được lưu sau khi bạn xác nhận. Email xác nhận chỉ gửi khi SMTP đã được cấu hình.</p>
+    </form>
+    <aside class="checkout-summary">
+        <p class="eyebrow">ĐƠN HÀNG CỦA BẠN</p>
+        <h2>@cart.ItemCount sản phẩm</h2>
+        @foreach (var item in cart.Items)
+        {
+            <div class="checkout-item">
+                <img src="@item.PicturePath" alt="" />
+                <div><strong>@item.Title</strong><span>@item.Quantity × @item.UnitPrice.ToString("N0") VND</span></div>
+                <b>@item.LineTotal.ToString("N0")</b>
+            </div>
+        }
+        <div class="summary-total"><span>Tổng thanh toán</span><strong>@cart.Total.ToString("N0") <small>VND</small></strong></div>
+        <a asp-controller="Cart" asp-action="Index" class="text-link">Quay lại giỏ hàng <span aria-hidden="true">↗</span></a>
+    </aside>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

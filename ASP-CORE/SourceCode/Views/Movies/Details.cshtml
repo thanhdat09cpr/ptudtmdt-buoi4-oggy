@@ -1,0 +1,30 @@
+@model Movie
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<nav aria-label="Điều hướng trang" class="breadcrumb-line">
+    <a asp-action="Index">Bộ sưu tập</a><span aria-hidden="true">/</span><span>@Model.Title</span>
+</nav>
+<section class="detail-layout">
+    <div class="detail-poster-wrap"><img class="detail-poster" src="@Model.PicturePath" alt="Ảnh bìa phim @Model.Title" /></div>
+    <div class="detail-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span>@Model.GenreObj?.Name · @Model.ReleaseDate.Year</p>
+        <h1>@Model.Title</h1>
+        <div class="detail-rating"><span class="star-rating">★ @Model.Rated.0 / 5</span><span class="detail-dot">·</span><span>Được chọn bởi Lumen</span></div>
+        <p class="detail-summary">@Model.Summary</p>
+        <dl class="detail-facts">
+            <div><dt>Ngày phát hành</dt><dd>@Model.ReleaseDate.ToString("dd/MM/yyyy")</dd></div>
+            <div><dt>Thể loại</dt><dd>@Model.GenreObj?.Name</dd></div>
+            <div><dt>Đánh giá</dt><dd>@Model.Rated / 5 sao</dd></div>
+        </dl>
+        <div class="detail-purchase">
+            <div><span class="eyebrow">GIÁ BÁN</span><div class="movie-price detail-price">@Model.Price.ToString("N0") <small>VND</small></div></div>
+            <form asp-controller="Cart" asp-action="Add" method="post">
+                <input type="hidden" name="id" value="@Model.ID" />
+                <button type="submit" class="button button-gold">Thêm vào giỏ <span aria-hidden="true">↗</span></button>
+            </form>
+        </div>
+        <a class="back-link" asp-action="Index">← Quay lại bộ sưu tập</a>
+    </div>
+</section>

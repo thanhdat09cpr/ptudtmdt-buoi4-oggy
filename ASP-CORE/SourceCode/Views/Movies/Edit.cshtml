@@ -1,0 +1,12 @@
+@model Movie
+@{
+    ViewData["Title"] = "Chỉnh sửa phim";
+    ViewData["Heading"] = "Chỉnh sửa phim";
+    ViewData["SubmitLabel"] = "Lưu thay đổi";
+    ViewData["FormAction"] = "Edit";
+}
+<div class="form-page">
+    <div class="form-page-heading"><p class="eyebrow">QUẢN LÝ BỘ SƯU TẬP</p><h1>Chỉnh sửa phim</h1><p>Cập nhật thông tin cho <strong>@Model.Title</strong>.</p></div>
+    <partial name="_MovieForm" model="Model" view-data="ViewData" />
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

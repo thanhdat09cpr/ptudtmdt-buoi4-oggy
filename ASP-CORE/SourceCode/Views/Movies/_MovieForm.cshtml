@@ -1,0 +1,56 @@
+@model Movie
+<form asp-action="@ViewData["FormAction"]" enctype="multipart/form-data" method="post" class="editor-form">
+    @if (Model.ID > 0)
+    {
+        <input type="hidden" asp-for="ID" />
+    }
+    <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+    <div class="form-grid">
+        <div class="field-group field-wide">
+            <label asp-for="Title"></label>
+            <input asp-for="Title" class="form-control" placeholder="Ví dụ: Interstellar" />
+            <span asp-validation-for="Title" class="field-error"></span>
+        </div>
+        <div class="field-group field-wide">
+            <label asp-for="Summary"></label>
+            <textarea asp-for="Summary" class="form-control" rows="4" placeholder="Tóm tắt ngắn gọn, không tiết lộ nội dung quan trọng..."></textarea>
+            <span asp-validation-for="Summary" class="field-error"></span>
+        </div>
+        <div class="field-group">
+            <label asp-for="GenreID"></label>
+            <select asp-for="GenreID" class="form-select" asp-items="ViewBag.GenreID"><option value="">Chọn thể loại</option></select>
+            <span asp-validation-for="GenreID" class="field-error"></span>
+        </div>
+        <div class="field-group">
+            <label asp-for="ReleaseDate"></label>
+            <input asp-for="ReleaseDate" type="date" class="form-control" />
+            <span asp-validation-for="ReleaseDate" class="field-error"></span>
+        </div>
+        <div class="field-group">
+            <label asp-for="Price"></label>
+            <div class="input-suffix"><input asp-for="Price" type="number" min="5000" step="1000" class="form-control" /><span>VND</span></div>
+            <span asp-validation-for="Price" class="field-error"></span>
+        </div>
+        <div class="field-group">
+            <label asp-for="Rated"></label>
+            <select asp-for="Rated" class="form-select">
+                <option value="5">5 sao — Tuyệt vời</option><option value="4">4 sao — Rất tốt</option><option value="3">3 sao — Tốt</option><option value="2">2 sao — Tạm ổn</option><option value="1">1 sao — Cần cân nhắc</option>
+            </select>
+            <span asp-validation-for="Rated" class="field-error"></span>
+        </div>
+        <div class="field-group field-wide">
+            <label asp-for="PictureUpload"></label>
+            <input asp-for="PictureUpload" type="file" accept="image/jpeg,image/png,image/webp" class="form-control" />
+            <span asp-validation-for="PictureUpload" class="field-error"></span>
+            <small class="field-hint">JPG, PNG hoặc WEBP · tối đa 5 MB. Để trống để dùng ảnh hiện tại hoặc ảnh mặc định.</small>
+            @if (Model.ID > 0)
+            {
+                <img class="form-current-poster" src="@Model.PicturePath" alt="Ảnh hiện tại của @Model.Title" />
+            }
+        </div>
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="button button-gold">@ViewData["SubmitLabel"]</button>
+        <a asp-action="Index" class="button button-quiet">Hủy</a>
+    </div>
+</form>
